@@ -1,0 +1,20 @@
+{
+  "name": "sstack",
+  "version": "0.1.0",
+  "description": "The agent skills I use every day, cleaned up so anyone can use them.",
+  "author": {
+    "name": "Gregor Sulcer",
+    "url": "https://github.com/sulcer"
+  },
+  "homepage": "https://github.com/sulcer/sstack",
+  "repository": "https://github.com/sulcer/sstack",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "agents",
+    "code-review",
+    "planning",
+    "git",
+    "worktrees"
+  ]
+}

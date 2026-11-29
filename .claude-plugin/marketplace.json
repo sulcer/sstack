@@ -1,0 +1,16 @@
+{
+  "name": "sstack",
+  "owner": {
+    "name": "Gregor Sulcer",
+    "url": "https://github.com/sulcer"
+  },
+  "description": "The agent skills I use every day, cleaned up so anyone can use them.",
+  "plugins": [
+    {
+      "name": "sstack",
+      "source": "./",
+      "description": "The agent skills I use every day, cleaned up so anyone can use them.",
+      "category": "engineering"
+    }
+  ]
+}
