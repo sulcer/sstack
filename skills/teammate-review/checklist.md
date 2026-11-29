@@ -81,12 +81,9 @@ Only after the user's go, and only as the user (`gh api`, `gh pr review`).
 - **Review type**: a COMMENT review. REQUEST_CHANGES is the user's call. When the go covers a
   "Ready to merge." verdict, the go is the approval: post APPROVE, with an empty body or only the
   non-blocking questions.
-- **Attribution**: one note at the top of the review body, for example
-  `Review drafted by <model> in <harness> and checked by me before posting.` Use the model's
-  public name as the harness reports it; with none, the harness only. No AI footer, no emoji, no
-  "Generated with" line, and nothing on inline comments or replies: the account already shows who
-  posted.
-- **Body**: after the note, 2-5 sentences. The verdict first ("Ready to merge." or "Do not merge
+- **Attribution**: the one attribution line from `leaving-pr-comments`, at the end of the review
+  body and of each inline comment and reply. No emoji, no "Generated with" line.
+- **Body**: 2-5 sentences. The verdict first ("Ready to merge." or "Do not merge
   this revision yet."). Then the head sha reviewed and how it was checked (commands run, tests,
   the real app). Then counts: findings, how many are blockers, which are inline, and which existing
   threads cover which point. A full report, when you have one, follows collapsed in
