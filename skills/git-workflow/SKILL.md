@@ -217,8 +217,8 @@ story, layers planned before coding). On top of it:
 
 ### Comments posted as the user
 
-A review, comment or thread reply an agent posts under the user's account opens with one line saying an
-agent wrote it, and has no footer.
+A review, comment or thread reply an agent posts under the user's account follows `leaving-pr-comments`:
+its shape, its one attribution line, and the checks before and after posting. It has no PR footer.
 
 ## PR handoff checklist
 
