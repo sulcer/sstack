@@ -1,11 +1,9 @@
 ---
 name: babysit-pr
-description: Carries an open PR through CI, reviewer feedback and base-branch changes until it is ready to merge - waits without polling loops, triages red checks with a repair cap, answers feedback, and hands off when only a human approval is left. Use when the user asks to monitor, watch or babysit a PR, or when full-send, full-stop or another skill has an open PR waiting on CI, reviews, comments or a base-branch change.
+description: Carries an open PR through CI, reviewer feedback and base-branch changes until it is ready to merge - waits without polling loops, triages red checks with a repair cap, answers feedback, and hands off when only a human approval is left. Use when the user asks to monitor, watch or babysit a PR, or when another skill has an open PR waiting on CI, reviews, comments or a base-branch change.
 ---
 
 # Babysit PR
-
-Adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (MIT).
 
 Carry an open PR through CI, other people's feedback and base-branch changes until it passes the
 merge gate in [merge-gate.md](merge-gate.md).
@@ -39,7 +37,7 @@ shares one GitHub rate limit.
 
 Never watch a PR that waits only on a human approval. That is the handoff in step 2.
 
-When an event needs no action, end your turn without a message.
+An event that asks nothing of you ends the turn silently.
 
 Done when the watcher has exited or your harness has woken you with an event.
 

@@ -5,8 +5,6 @@ description: How an agent writes and posts GitHub reviews, inline comments, comm
 
 # Leaving PR comments
 
-Adapted from [t3dotgg/tstack](https://github.com/t3dotgg/tstack) (MIT).
-
 A comment under the user's account speaks for the user. It has to be short, exact and checked.
 
 On the user's own PRs, agents post no reviews and no new comments: findings go through
@@ -34,7 +32,7 @@ Comment text.
 — Claude Opus 5.5 in Claude Code, for Alex
 ```
 
-- `<model>`: the public name of the model that wrote the comment, as the harness reports it. No
+- `<model>`: the author model's public name, as the harness reports it. No
   model name available: the harness only, never a guess.
 - `<harness>`: the agent runtime (Claude Code, Codex), not the app around it.
 - It is the only attribution: no callout, no emoji, no second signature. The comment already shows
