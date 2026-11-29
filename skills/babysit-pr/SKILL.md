@@ -32,6 +32,10 @@ shares one GitHub rate limit.
 - **Otherwise:** run `gh pr checks <n> --watch --interval 60` as a background command, so the
   harness wakes you when it exits. It exits 0 when every check passed, and non-zero when one failed.
   Start it again after each push.
+- **Right after a push,** CI may not have registered a check yet, and `gh pr checks` then exits at
+  once with "no checks reported". That is not a red check and counts against no cap. Wait until the
+  head has a check run (`gh api repos/<o>/<r>/commits/<sha>/check-runs --jq .total_count` is above
+  0), then start the watcher. Still 0 after a few minutes: step 3, item 8.
 
 Never watch a PR that waits only on a human approval. That is the handoff in step 2.
 
@@ -44,11 +48,14 @@ Done when the watcher has exited or your harness has woken you with an event.
 Run the checklist in [merge-gate.md](merge-gate.md). It covers the merge state, the review decision
 and every unresolved thread.
 
-- `BEHIND` or `DIRTY`: rebase onto the default branch, run the checks again, push with
-  `--force-with-lease` (this task's branch only), and wait for green again.
+- `BEHIND` or `DIRTY`: rebase onto the PR's base (`baseRefName`), run the checks again, push with
+  `--force-with-lease` (this task's branch only), and wait for green again. In a stack, use
+  `gh stack rebase` instead, as `git-workflow` says.
 - Unresolved threads: handle them in step 4.
-- Green, no unresolved threads, no approval yet (`reviewDecision` is `REVIEW_REQUIRED` or empty):
-  only a human approval is left. That is a handoff, not something to fix or watch. Stop the
+- Green, no unresolved threads, and `reviewDecision` is empty: the repo requires no review, so the
+  PR is ready. Merge it if you own the merge; otherwise report it ready.
+- Green, every thread answered, and only a person's action is left (`reviewDecision` is
+  `REVIEW_REQUIRED`, or a person must resolve a thread you answered): only a human approval is left. That is a handoff, not something to fix or watch. Stop the
   watcher. If your harness can send a push notification, send "PR #N ready for review". End with the
   PR link, its checks, the requested reviewers
   (`gh pr view <n> --json reviewRequests --jq '.reviewRequests[].login'`), and the `Review depth`

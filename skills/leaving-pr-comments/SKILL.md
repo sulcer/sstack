@@ -93,9 +93,10 @@ Lead with the outcome, then one or two sentences:
 - `Declining.` The evidence: file and line, fixture, test or output.
 - `Already fixed in <sha>. This review ran on <older sha>.`
 
-Never resolve a reviewer's thread after you reply, even when the reply says "Fixed". A resolved
-thread collapses, so the reviewer misses the reply. The reviewer resolves it. Resolve a thread only
-when the user asks for that thread.
+Never resolve a person's thread after you reply, even when the reply says "Fixed". A resolved
+thread collapses, so the reviewer misses the reply. The reviewer resolves it. Resolve a person's
+thread only when the user asks for that thread. A bot's thread is the exception: resolve it yourself
+after your reply, because no bot comes back to read it.
 
 Done when every thread has a reply and every cited sha is on the remote.
 
@@ -107,9 +108,9 @@ Done when every thread has a reply and every cited sha is on the remote.
    - A new head: say in the body which sha the review read.
    - A point raised since: answer in that thread.
    - A pending review of the user's: GitHub allows one per PR, so ask the user first.
-3. Check each inline comment's `path` and `line` against `gh pr diff <n>`. The line must be on the
-   new side of a hunk at the head you name in `commit_id`. A point with no such line goes in the
-   review body.
+3. Check each inline comment's `path` and `line` against `gh pr diff <n>`, at the head you name in
+   `commit_id`. The line must be in a hunk: an added or kept line with `side: RIGHT`, or a deleted
+   line with `side: LEFT`. A point with no such line goes in the review body.
 4. Check the text, quotes and attachments for tokens, keys and private data. Mask or remove them.
 5. Link with a short label (`[File.ts#L20-L74](url)`, `[test](url)`), never a bare URL.
 6. Conclusion first. Cite the code, check or reproduction. No thanks and no status narration. Keep
