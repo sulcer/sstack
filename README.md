@@ -17,6 +17,8 @@ person reads it. Prove every claim with a command and its output.
 | [`agent-routing`](skills/agent-routing/SKILL.md) | (before any subagent) | Which model and effort fits each kind of agent work, when to raise effort, and what to delegate at all. |
 | [`worktrees`](skills/worktrees/SKILL.md) | "start a task" | One task per git worktree from a fresh default branch, with a definition of done and cleanup that never deletes work. |
 | [`git-workflow`](skills/git-workflow/SKILL.md) | (any git or PR step) | Conventional Commits, atomic commits, PR size and stacking, PR bodies with evidence, and the handoff checklist. |
+| [`babysit-pr`](skills/babysit-pr/SKILL.md) | "babysit this PR" | Carries an open PR through CI, reviewer feedback and base changes, with a cap on repair pushes, until it passes the [merge gate](skills/babysit-pr/merge-gate.md) or only a human approval is left. |
+| [`leaving-pr-comments`](skills/leaving-pr-comments/SKILL.md) | (any comment posted as you) | The shape of a review, an inline finding and a reply, one attribution line, and the checks before and after posting. |
 
 Some skills use others. `unknowns` hands off to `worktrees`. `git-workflow` runs `review-loop` before
 a PR reaches a person. Every skill that starts agents reads `agent-routing`.
