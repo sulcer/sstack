@@ -209,6 +209,17 @@ story, layers planned before coding). On top of it:
   first": GitHub's stack view shows them, and a new layer would make every lower body stale.
 - **Review fixes go in the layer they fix,** then the layers above rebase onto it. A reviewer reading one
   PR sees that PR's final code, never a version a later layer already fixed.
+- **A layer ships code:** docs and tests go in the layer whose code they describe or prove, never in a
+  docs-only or test-only layer.
+- **Restack once per lower-layer change, not per fix round:** finish a lower layer's fixes, then rebase
+  the layers above in one go, and run the gate on each layer's head. In a repo that only squash-merges
+  (`gh repo view --json squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed`), the commits inside a
+  layer never reach the default branch, so checking each one adds nothing.
+- **Re-sync after raw git edits.** After `git rebase --onto`, `git push --force-with-lease`, or a fix
+  pushed while `gh stack` could not fetch, the local stack record keeps the old heads, and the next
+  `gh stack rebase` or `sync` replays stale bases. Before a handoff or merge, compare each layer's head in
+  `gh stack view --json` with `gh pr view <n> --json headRefOid`. When they differ, take the record from
+  GitHub again (`gh stack unstack --local`, then `gh stack checkout <n>`) before any command that rewrites.
 - **Land the whole stack bottom-up in one sitting** once every layer is approved, and hand it back as one
   stack with every PR link.
 - Never merge a PR into another PR's branch. Never branch two PRs from the same unmerged parent.
