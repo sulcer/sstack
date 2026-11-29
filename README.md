@@ -72,8 +72,8 @@ near the top, so you can change them in one place. Put personal choices in your 
 and [pstack](https://github.com/cursor/plugins/tree/main/pstack) showed that sharing a workflow
 this way is useful.
 
-The PR skills started from tstack's skills of the same name. Its license is in
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+The PR skills started from tstack's skills of the same name. Its license is at the end of
+[LICENSE](LICENSE).
 
 ## License
 
