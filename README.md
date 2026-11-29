@@ -68,9 +68,9 @@ near the top, so you can change them in one place. Put personal choices in your 
 
 ## Credits
 
-[mattpocock/skills](https://github.com/mattpocock/skills), [t3dotgg/tstack](https://github.com/t3dotgg/tstack)
-and [pstack](https://github.com/cursor/plugins/tree/main/pstack) showed that sharing a workflow
-this way is useful.
+[mattpocock/skills](https://github.com/mattpocock/skills) and
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) showed that sharing a workflow this way
+is useful.
 
 ## License
 
