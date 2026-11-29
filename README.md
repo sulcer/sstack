@@ -6,6 +6,10 @@ An agent is fast, so the expensive part is everything around the code. Know what
 before the first line. Review your own change before a person reads it. Prove every claim with a
 command and its output.
 
+```bash
+/plugin install sstack --marketplace sulcer/sstack
+```
+
 ## Skills
 
 | Skill | Say | What it does |
